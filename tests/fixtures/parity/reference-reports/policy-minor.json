@@ -1,0 +1,83 @@
+{
+  "command": "validate",
+  "findings": [
+    {
+      "code": "SEMANTIC-ID-MINOR-VERSION",
+      "evidence": {
+        "profile": "generic-smt",
+        "semanticId": "https://admin-shell.io/idta/02033/1/0"
+      },
+      "location": {
+        "elementPath": "submodels/urn:aasx-template-tool:fixture:submodel",
+        "packagePath": "fixture://packages/policy-minor.aasx"
+      },
+      "message": "Semantic ID must use its major version only.",
+      "severity": "error"
+    }
+  ],
+  "generatedAtUtc": "<normalized>",
+  "input": {
+    "path": "fixture://packages/policy-minor.aasx",
+    "sha256": "9eabf5ecc394a3c2ce6e4f721aabb7c4466a69cb14d55c4dc1cfdf6910485cc3"
+  },
+  "inventory": {
+    "assetAdministrationShells": [
+      {
+        "assetKind": "Type",
+        "id": "urn:aasx-template-tool:fixture:aas"
+      }
+    ],
+    "conceptDescriptionIds": [],
+    "elements": [],
+    "parts": [
+      {
+        "length": 655,
+        "path": "[Content_Types].xml"
+      },
+      {
+        "length": 285,
+        "path": "_rels/.rels"
+      },
+      {
+        "length": 280,
+        "path": "aasx/_rels/aasx-origin.rels"
+      },
+      {
+        "length": 139,
+        "path": "aasx/_rels/data.json.rels"
+      },
+      {
+        "length": 0,
+        "path": "aasx/aasx-origin"
+      },
+      {
+        "length": 570,
+        "path": "aasx/data.json"
+      }
+    ],
+    "submodels": [
+      {
+        "canonicalPath": "submodels/urn:aasx-template-tool:fixture:submodel",
+        "id": "urn:aasx-template-tool:fixture:submodel",
+        "semanticId": "https://admin-shell.io/idta/02033/1/0"
+      }
+    ]
+  },
+  "profile": {
+    "identifier": "generic-smt",
+    "sha256": "e0c1b076b754b2e3157bc5f32ddcfc297e5b989e0085187af9a2e373bdaaa43c",
+    "version": "1.0"
+  },
+  "schemaVersion": "1.0",
+  "summary": {
+    "errorCount": 1,
+    "infoCount": 0,
+    "warningCount": 0
+  },
+  "tool": {
+    "name": "aasx-template-tool",
+    "operatingSystem": "<normalized>",
+    "runtime": "<normalized>",
+    "version": "0.1.0-dev"
+  }
+}

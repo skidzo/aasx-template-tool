@@ -1,0 +1,33 @@
+{
+  "command": "validate",
+  "findings": [
+    {
+      "code": "AASX-ENV-MISSING",
+      "evidence": {
+        "inputSha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+      },
+      "location": {
+        "packagePath": "fixture://packages/missing-environment.aasx"
+      },
+      "message": "Package contains neither aasenv.json nor aasx/data.json environment data.",
+      "severity": "error"
+    }
+  ],
+  "generatedAtUtc": "<normalized>",
+  "input": {
+    "path": "fixture://packages/missing-environment.aasx",
+    "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "schemaVersion": "1.0",
+  "summary": {
+    "errorCount": 1,
+    "infoCount": 0,
+    "warningCount": 0
+  },
+  "tool": {
+    "name": "aasx-template-tool",
+    "operatingSystem": "<normalized>",
+    "runtime": "<normalized>",
+    "version": "0.1.0-dev"
+  }
+}

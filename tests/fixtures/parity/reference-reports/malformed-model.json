@@ -1,0 +1,33 @@
+{
+  "command": "validate",
+  "findings": [
+    {
+      "code": "AASX-MODEL-MALFORMED",
+      "evidence": {
+        "inputSha256": "084af1fb493c081ddfe84ab7acb2858e7bb544eac90e0afd3b5716d0497d93bd"
+      },
+      "location": {
+        "packagePath": "fixture://packages/malformed-model.aasx"
+      },
+      "message": "AAS environment model arrays are malformed.",
+      "severity": "error"
+    }
+  ],
+  "generatedAtUtc": "<normalized>",
+  "input": {
+    "path": "fixture://packages/malformed-model.aasx",
+    "sha256": "084af1fb493c081ddfe84ab7acb2858e7bb544eac90e0afd3b5716d0497d93bd"
+  },
+  "schemaVersion": "1.0",
+  "summary": {
+    "errorCount": 1,
+    "infoCount": 0,
+    "warningCount": 0
+  },
+  "tool": {
+    "name": "aasx-template-tool",
+    "operatingSystem": "<normalized>",
+    "runtime": "<normalized>",
+    "version": "0.1.0-dev"
+  }
+}

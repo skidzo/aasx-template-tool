@@ -1,0 +1,33 @@
+{
+  "command": "validate",
+  "findings": [
+    {
+      "code": "AASX-ZIP-INVALID",
+      "evidence": {
+        "inputSha256": "a3989126344744ef800dbc88bf7e744853f3f2eac75c9ab3301f4e845ef22078"
+      },
+      "location": {
+        "packagePath": "fixture://packages/corrupt.aasx"
+      },
+      "message": "Input is not a readable AASX ZIP package.",
+      "severity": "error"
+    }
+  ],
+  "generatedAtUtc": "<normalized>",
+  "input": {
+    "path": "fixture://packages/corrupt.aasx",
+    "sha256": "a3989126344744ef800dbc88bf7e744853f3f2eac75c9ab3301f4e845ef22078"
+  },
+  "schemaVersion": "1.0",
+  "summary": {
+    "errorCount": 1,
+    "infoCount": 0,
+    "warningCount": 0
+  },
+  "tool": {
+    "name": "aasx-template-tool",
+    "operatingSystem": "<normalized>",
+    "runtime": "<normalized>",
+    "version": "0.1.0-dev"
+  }
+}

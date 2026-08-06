@@ -1,0 +1,33 @@
+{
+  "command": "validate",
+  "findings": [
+    {
+      "code": "AASX-MODEL-DUPLICATE-ID",
+      "evidence": {
+        "inputSha256": "200be37fc62c584f740d010074b232d29faa83695b2b9f5a4e16c92759fb5f63"
+      },
+      "location": {
+        "packagePath": "fixture://packages/duplicate-id.aasx"
+      },
+      "message": "Duplicate identifiable id: same.",
+      "severity": "error"
+    }
+  ],
+  "generatedAtUtc": "<normalized>",
+  "input": {
+    "path": "fixture://packages/duplicate-id.aasx",
+    "sha256": "200be37fc62c584f740d010074b232d29faa83695b2b9f5a4e16c92759fb5f63"
+  },
+  "schemaVersion": "1.0",
+  "summary": {
+    "errorCount": 1,
+    "infoCount": 0,
+    "warningCount": 0
+  },
+  "tool": {
+    "name": "aasx-template-tool",
+    "operatingSystem": "<normalized>",
+    "runtime": "<normalized>",
+    "version": "0.1.0-dev"
+  }
+}

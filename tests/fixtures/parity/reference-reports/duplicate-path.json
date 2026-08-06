@@ -1,0 +1,33 @@
+{
+  "command": "validate",
+  "findings": [
+    {
+      "code": "AASX-MODEL-DUPLICATE-PATH",
+      "evidence": {
+        "inputSha256": "6123fd36206c1669ccbf5e87837398a9d7f4dc4878220aa5684ad3e33cc9d3ab"
+      },
+      "location": {
+        "packagePath": "fixture://packages/duplicate-path.aasx"
+      },
+      "message": "Duplicate canonical element path: submodels/sm-1/elements/same.",
+      "severity": "error"
+    }
+  ],
+  "generatedAtUtc": "<normalized>",
+  "input": {
+    "path": "fixture://packages/duplicate-path.aasx",
+    "sha256": "6123fd36206c1669ccbf5e87837398a9d7f4dc4878220aa5684ad3e33cc9d3ab"
+  },
+  "schemaVersion": "1.0",
+  "summary": {
+    "errorCount": 1,
+    "infoCount": 0,
+    "warningCount": 0
+  },
+  "tool": {
+    "name": "aasx-template-tool",
+    "operatingSystem": "<normalized>",
+    "runtime": "<normalized>",
+    "version": "0.1.0-dev"
+  }
+}

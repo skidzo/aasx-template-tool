@@ -1,0 +1,33 @@
+{
+  "command": "validate",
+  "findings": [
+    {
+      "code": "AASX-MODEL-ID-MISSING",
+      "evidence": {
+        "inputSha256": "0dab245af1c43c5b3ce6b59279f88c42204cbd4f7ffce363d5164cdb2dd0ba7a"
+      },
+      "location": {
+        "packagePath": "fixture://packages/missing-id.aasx"
+      },
+      "message": "An identifiable AAS model object is missing its id.",
+      "severity": "error"
+    }
+  ],
+  "generatedAtUtc": "<normalized>",
+  "input": {
+    "path": "fixture://packages/missing-id.aasx",
+    "sha256": "0dab245af1c43c5b3ce6b59279f88c42204cbd4f7ffce363d5164cdb2dd0ba7a"
+  },
+  "schemaVersion": "1.0",
+  "summary": {
+    "errorCount": 1,
+    "infoCount": 0,
+    "warningCount": 0
+  },
+  "tool": {
+    "name": "aasx-template-tool",
+    "operatingSystem": "<normalized>",
+    "runtime": "<normalized>",
+    "version": "0.1.0-dev"
+  }
+}

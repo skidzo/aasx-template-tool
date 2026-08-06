@@ -16,6 +16,7 @@ jobs:
         with:
           global-json-file: global.json
       - run: dotnet test AasxTemplateTool.sln --configuration Release --nologo
+      - run: python3 scripts/verify_csharp_parity.py --dotnet dotnet
 
   python-test:
     runs-on: ubuntu-latest

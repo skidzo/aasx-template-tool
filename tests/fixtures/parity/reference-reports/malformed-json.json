@@ -1,0 +1,33 @@
+{
+  "command": "validate",
+  "findings": [
+    {
+      "code": "AASX-ENV-MALFORMED",
+      "evidence": {
+        "inputSha256": "a126390b3104b3b7c69b95f249a4be17350c0eb8e00fcf99fe9d8321defc13c0"
+      },
+      "location": {
+        "packagePath": "fixture://packages/malformed-json.aasx"
+      },
+      "message": "AAS environment JSON is malformed.",
+      "severity": "error"
+    }
+  ],
+  "generatedAtUtc": "<normalized>",
+  "input": {
+    "path": "fixture://packages/malformed-json.aasx",
+    "sha256": "a126390b3104b3b7c69b95f249a4be17350c0eb8e00fcf99fe9d8321defc13c0"
+  },
+  "schemaVersion": "1.0",
+  "summary": {
+    "errorCount": 1,
+    "infoCount": 0,
+    "warningCount": 0
+  },
+  "tool": {
+    "name": "aasx-template-tool",
+    "operatingSystem": "<normalized>",
+    "runtime": "<normalized>",
+    "version": "0.1.0-dev"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "command": "validate",
+  "findings": [
+    {
+      "code": "AASX-MODEL-UNSUPPORTED",
+      "evidence": {
+        "inputSha256": "7f701a75e5852ac9acb3aae39f997eb6beb2381dd06c9d5aa710d0dc8363fb72"
+      },
+      "location": {
+        "packagePath": "fixture://packages/unsupported.aasx"
+      },
+      "message": "AAS environment contains no AssetAdministrationShell or Submodel.",
+      "severity": "error"
+    }
+  ],
+  "generatedAtUtc": "<normalized>",
+  "input": {
+    "path": "fixture://packages/unsupported.aasx",
+    "sha256": "7f701a75e5852ac9acb3aae39f997eb6beb2381dd06c9d5aa710d0dc8363fb72"
+  },
+  "schemaVersion": "1.0",
+  "summary": {
+    "errorCount": 1,
+    "infoCount": 0,
+    "warningCount": 0
+  },
+  "tool": {
+    "name": "aasx-template-tool",
+    "operatingSystem": "<normalized>",
+    "runtime": "<normalized>",
+    "version": "0.1.0-dev"
+  }
+}
