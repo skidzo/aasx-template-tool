@@ -11,8 +11,8 @@
 - [x] 2.1 Define the versioned JSON report envelope, stable finding schema, severity model, location model, provenance fields, and JSON Schema validation tests.
 - [x] 2.2 Define documented CLI exit codes for success, policy failure, invalid invocation, input failure, profile failure, output collision, compatibility divergence, and internal error.
 - [x] 2.3 Implement CLI command parsing for `validate`, `assess`, `export-adoc`, `diff`, and `release-check`, including common `--profile`, `--report`, `--overwrite`, and verbosity options.
-- [ ] 2.4 Implement local-path confinement, no-network execution tests, and explicit output-collision refusal.
-- [ ] 2.5 Add terminal-summary rendering that derives solely from the JSON report model and test that it does not change machine-readable results.
+- [x] 2.4 Implement local-path confinement, no-network execution tests, and explicit output-collision refusal.
+- [x] 2.5 Add terminal-summary rendering that derives solely from the JSON report model and test that it does not change machine-readable results.
 
 ## 3. Read-only AASX inventory
 
