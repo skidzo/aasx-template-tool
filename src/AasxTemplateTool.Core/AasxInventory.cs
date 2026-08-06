@@ -51,6 +51,9 @@ public static class AasxInventoryReader
             if (!HasValidArrayShape(document.RootElement))
                 return Failure(input, "AASX-MODEL-MALFORMED", "AAS environment model arrays are malformed.", parts);
             var inventory = BuildInventory(document.RootElement, parts);
+            var duplicatePath = inventory.Elements.GroupBy(element => element.CanonicalPath, StringComparer.Ordinal).FirstOrDefault(group => group.Count() > 1);
+            if (duplicatePath is not null)
+                return Failure(input, "AASX-MODEL-DUPLICATE-PATH", $"Duplicate canonical element path: {duplicatePath.Key}.", parts);
             if (inventory.AssetAdministrationShells.Count == 0 && inventory.Submodels.Count == 0)
                 return Failure(input, "AASX-MODEL-UNSUPPORTED", "AAS environment contains no AssetAdministrationShell or Submodel.", parts);
             return new InventoryResult(input, inventory, Array.Empty<Finding>());
