@@ -8,12 +8,10 @@ language or code base.
 
 ## What Changes
 
-- Replace the production C#/.NET validator core and CLI with a Python 3.12+
-  implementation using only cross-platform, non-Microsoft runtime dependencies.
+- Replace the production C#/.NET validator core and CLI with a Python 3.12+ implementation, with optional Rust components only for measured parsing or safety-critical hot paths.
 - Preserve the public local CLI contract: read-only inputs, JSON reports,
   stable findings, explicit overwrite protection and evidence separation.
-- Retain the existing C# implementation only as a temporary behavioural
-  reference until the Python parity corpus passes; do not extend it further.
+- Retain the existing C# implementation only as a temporary behavioural reference until the Python parity corpus passes; do not extend it further.
 - Keep Java/BaSyx and Package Explorer as optional external interoperability
   checks, never as production validator dependencies.
 
@@ -25,8 +23,8 @@ language or code base.
 
 ## Acceptance Criteria
 
-- Python runs the current validation fixtures and produces equivalent findings,
-  exit codes and protected-output behaviour.
+- Python runs the current validation fixtures and produces equivalent findings, exit codes and protected-output behaviour.
+- Any Rust component has a narrow, versioned JSON/CLI boundary and is adopted only when a benchmark or safety case shows a clear benefit.
 - The Python production path is Linux/headless/local-only and has no .NET,
   WPF, Wine, or Package Explorer runtime dependency.
 - A pinned parity corpus covers valid, corrupt, malformed, empty and policy
