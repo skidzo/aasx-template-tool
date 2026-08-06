@@ -7,7 +7,7 @@
 
 - [x] 2.1 Implement deterministic report, path-policy and output-collision primitives with fixtures.
 - [x] 2.2 Implement read-only AASX inventory and the current structural diagnostics.
-- [ ] 2.3 Implement profile-driven Semantic-ID validation.
+- [x] 2.3 Implement profile-driven Semantic-ID validation.
 - [ ] 2.4 Add parity tests over valid, corrupt, malformed, unsupported and policy fixtures.
 - [ ] 2.5 Run a bounded basyx-rust-sdk and owned-parser spike only after Python parity; retain Rust only with a documented safety or performance benefit.
 

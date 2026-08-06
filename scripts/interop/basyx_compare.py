@@ -9,7 +9,10 @@ if len(sys.argv) != 3:
 package, report = map(pathlib.Path, sys.argv[1:])
 if not package.is_file() or not report.is_file():
     emit("failed", reason="package or native report is missing"); sys.exit(21)
-sdk = pathlib.Path(os.environ.get("BASYX_PYTHON_SDK", "/home/johannes/Dokumente/hub/basyx-python-sdk/sdk"))
+sdk_value = os.environ.get("BASYX_PYTHON_SDK")
+if not sdk_value:
+    emit("skipped", reason="BASYX_PYTHON_SDK is not configured"); sys.exit(0)
+sdk = pathlib.Path(sdk_value)
 if not sdk.is_dir():
     emit("skipped", reason="BASYX_PYTHON_SDK checkout is unavailable", checkout=str(sdk)); sys.exit(0)
 sys.path.insert(0, str(sdk))

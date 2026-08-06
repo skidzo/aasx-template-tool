@@ -24,12 +24,10 @@ class BasyxCompareHarnessTests(unittest.TestCase):
         code, payload = self.run_harness(FIXTURES / "sample-package.aasx", FIXTURES / "native-report.json", None)
         self.assertEqual(0, code)
         self.assertEqual("skipped", payload["state"])
-    def test_passed_state_against_explicit_aasx_fixture(self) -> None:
-        package = os.environ.get("IDTA02033_FIXTURE_AASX")
-        report = os.environ.get("IDTA02033_NATIVE_REPORT")
-        if not package or not report:
-            self.skipTest("set IDTA02033_FIXTURE_AASX and IDTA02033_NATIVE_REPORT for a real BaSyx read fixture")
-        sdk = Path(os.environ.get("BASYX_PYTHON_SDK", "/home/johannes/Dokumente/hub/basyx-python-sdk/sdk"))
-        code, payload = self.run_harness(Path(package), Path(report), sdk)
+    def test_passed_state_against_owned_aasx_fixture(self) -> None:
+        sdk = os.environ.get("BASYX_PYTHON_SDK")
+        if not sdk:
+            self.skipTest("set BASYX_PYTHON_SDK for a real BaSyx read fixture")
+        code, payload = self.run_harness(FIXTURES / "sample-package.aasx", FIXTURES / "native-report.json", Path(sdk))
         self.assertEqual(0, code)
         self.assertEqual("passed", payload["state"])

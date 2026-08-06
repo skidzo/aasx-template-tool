@@ -11,6 +11,6 @@
 
 ## 3. Package Explorer and documentation bridge
 
-- [x] 3.1 Capture Package Explorer assessment/export evidence with exact version, options, warning/error counts and input digests.
+- [ ] 3.1 Capture Package Explorer assessment/export evidence with exact version, options, warning/error counts and input digests.
 - [x] 3.2 Map the current JSON definitions and approved documentation sources to the pending composed-documentation manifest without generating authoritative `.adoc` output prematurely.
 - [x] 3.3 Document the layered release decision and retain existing generator/validator gates.

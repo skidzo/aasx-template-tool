@@ -5,7 +5,13 @@
 Linux-native, reproducible engineering toolchain for Asset Administration Shell
 (AAS) submodel templates.
 
-## Current implementation
+## Current migration status
+
+The C# CLI is a temporary behavioural reference while the approved Python 3.11+
+core reaches fixture parity. It is not the future production runtime. The
+feature statements below describe that retained reference; Python has no
+production CLI yet.
+
 
 The first public implementation slice is intentionally small and useful for
 evidence collection:

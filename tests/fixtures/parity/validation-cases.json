@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0",
+  "reference": {
+    "implementation": "retained-csharp-cli",
+    "command": "validate",
+    "normalizations": [
+      "generatedAtUtc",
+      "tool.runtime",
+      "tool.operatingSystem",
+      "input.path"
+    ]
+  },
+  "cases": [
+    {
+      "name": "valid",
+      "package": "packages/valid.aasx",
+      "sha256": "704e55172c9b9ed85e16851665898fb2128a9a222cf460156e52995b23cc81e3",
+      "profile": "generic-smt-1.0.json",
+      "exitCode": 0,
+      "findingCodes": []
+    },
+    {
+      "name": "policy-minor",
+      "package": "packages/policy-minor.aasx",
+      "sha256": "9eabf5ecc394a3c2ce6e4f721aabb7c4466a69cb14d55c4dc1cfdf6910485cc3",
+      "profile": "generic-smt-1.0.json",
+      "exitCode": 10,
+      "findingCodes": [
+        "SEMANTIC-ID-MINOR-VERSION"
+      ]
+    },
+    {
+      "name": "corrupt",
+      "package": "packages/corrupt.aasx",
+      "sha256": "a3989126344744ef800dbc88bf7e744853f3f2eac75c9ab3301f4e845ef22078",
+      "exitCode": 21,
+      "findingCodes": [
+        "AASX-ZIP-INVALID"
+      ]
+    },
+    {
+      "name": "missing-environment",
+      "package": "packages/missing-environment.aasx",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "exitCode": 21,
+      "findingCodes": [
+        "AASX-ENV-MISSING"
+      ]
+    },
+    {
+      "name": "malformed-json",
+      "package": "packages/malformed-json.aasx",
+      "sha256": "a126390b3104b3b7c69b95f249a4be17350c0eb8e00fcf99fe9d8321defc13c0",
+      "exitCode": 21,
+      "findingCodes": [
+        "AASX-ENV-MALFORMED"
+      ]
+    },
+    {
+      "name": "malformed-model",
+      "package": "packages/malformed-model.aasx",
+      "sha256": "084af1fb493c081ddfe84ab7acb2858e7bb544eac90e0afd3b5716d0497d93bd",
+      "exitCode": 21,
+      "findingCodes": [
+        "AASX-MODEL-MALFORMED"
+      ]
+    },
+    {
+      "name": "missing-id",
+      "package": "packages/missing-id.aasx",
+      "sha256": "0dab245af1c43c5b3ce6b59279f88c42204cbd4f7ffce363d5164cdb2dd0ba7a",
+      "exitCode": 21,
+      "findingCodes": [
+        "AASX-MODEL-ID-MISSING"
+      ]
+    },
+    {
+      "name": "duplicate-id",
+      "package": "packages/duplicate-id.aasx",
+      "sha256": "200be37fc62c584f740d010074b232d29faa83695b2b9f5a4e16c92759fb5f63",
+      "exitCode": 21,
+      "findingCodes": [
+        "AASX-MODEL-DUPLICATE-ID"
+      ]
+    },
+    {
+      "name": "duplicate-path",
+      "package": "packages/duplicate-path.aasx",
+      "sha256": "6123fd36206c1669ccbf5e87837398a9d7f4dc4878220aa5684ad3e33cc9d3ab",
+      "exitCode": 21,
+      "findingCodes": [
+        "AASX-MODEL-DUPLICATE-PATH"
+      ]
+    },
+    {
+      "name": "unsupported",
+      "package": "packages/unsupported.aasx",
+      "sha256": "7f701a75e5852ac9acb3aae39f997eb6beb2381dd06c9d5aa710d0dc8363fb72",
+      "exitCode": 21,
+      "findingCodes": [
+        "AASX-MODEL-UNSUPPORTED"
+      ]
+    }
+  ]
+}

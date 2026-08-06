@@ -1,20 +1,18 @@
 # Package Explorer provenance register
 
-## Baseline
+## Official baseline
 
 | Field | Value |
 | --- | --- |
 | Upstream | `https://github.com/eclipse-aaspe/package-explorer` |
-| Revision | `3521670502357c86849c6154a41d58c9a4e22916` |
+| Revision | `87120be6012545ae44d1ba9ab45123471902d00f (main)` |
 | Observed | 2026-08-06 |
 | Licence | Apache License 2.0; see upstream `LICENSE.md` and `NOTICE.md` |
 | Scope | assessment and AsciiDoc-export behaviour reference |
 
-The revision includes the local Linux Blazor-port work. It is not considered
-an official upstream baseline until its pull request is merged; the official
-baseline reference remains `main` at
-`87120be6012545ae44d1ba9ab45123471902d00f` as recorded in
-`COMPATIBILITY_BASELINE.md`.
+The local Linux Blazor-port branch is separate port evidence, not an oracle or
+baseline. It cannot replace the upstream main revision above before a deliberate
+rebaseline.
 
 ## Extraction and adaptation inventory
 

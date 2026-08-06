@@ -1,7 +1,15 @@
 {
   "schemaVersion": "1.0",
   "inventory": {
-    "assetAdministrationShells": [],
-    "submodels": []
+    "assetAdministrationShells": [
+      {
+        "id": "urn:aasx-template-tool:fixture:aas"
+      }
+    ],
+    "submodels": [
+      {
+        "id": "urn:aasx-template-tool:fixture:submodel"
+      }
+    ]
   }
 }

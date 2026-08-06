@@ -63,17 +63,17 @@ with the Eclipse AASX Package Explorer's relevant behavior.
 - Claiming conformance to an external standard without an explicitly configured
   and evidenced profile.
 
-## Proposed technical direction
+## Technical direction
 
-Use .NET 8 and a platform-neutral core extracted or adapted from the Eclipse
-AASX Package Explorer source where that is legally and technically appropriate.
-Keep Package Explorer-derived compatibility code behind a small adapter layer.
-The CLI, report schema, policy reader, documentation renderer, and diff engine
-must not depend on Windows-only assemblies.
+Use Python 3.11+ for the production validator core. It owns read-only ZIP and
+JSON inventory first; a typed AAS dependency remains an evidence-led decision.
+The retained .NET implementation is a temporary behavioural reference only.
 
-Initial package parsing and AAS model access shall reuse maintained AASX/.NET
-libraries where practical. Dependency choice remains an explicit design decision
-until the first implementation change is approved.
+Rust may provide one bounded local component after Python fixture parity and
+only with a measured safety or performance case through a versioned JSON/stdin
+boundary. Package Explorer remains separately maintained and is consulted only
+through pinned differential evidence: no source, binary, or production
+dependency is reused.
 
 ## External compatibility references
 

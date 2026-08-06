@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -73,3 +74,21 @@ def test_inventory_reports_corrupt_zip(tmp_path: Path) -> None:
     package = tmp_path / "corrupt.aasx"
     package.write_text("not a zip")
     assert read_inventory(package).findings[0]["code"] == "AASX-ZIP-INVALID"
+
+
+def test_checked_in_parity_corpus_matches_inventory_contract() -> None:
+    root = Path(__file__).parents[2]
+    manifest = json.loads((root / "tests/fixtures/parity/validation-cases.json").read_text())
+    for case in manifest["cases"]:
+        package = root / "tests/fixtures/parity" / case["package"]
+        assert hashlib.sha256(package.read_bytes()).hexdigest() == case["sha256"]
+        before = package.read_bytes()
+        result = read_inventory(package)
+        assert package.read_bytes() == before
+        actual_codes = [finding["code"] for finding in result.findings]
+        expected_codes = [code for code in case["findingCodes"] if code.startswith("AASX-")]
+        assert actual_codes == expected_codes
+        if case["name"] == "valid":
+            assert result.is_readable
+            assert result.inventory is not None
+            assert [item.id for item in result.inventory.asset_administration_shells] == ["urn:aasx-template-tool:fixture:aas"]
