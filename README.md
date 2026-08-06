@@ -18,6 +18,8 @@ evidence collection:
   rejects a Semantic-ID minor version such as `…/1/0`.
 - `--report <report.json>` writes the versioned JSON report; existing reports
   are protected unless `--overwrite` is present.
+- `--verbose` prints a deterministic count summary to stderr without changing
+  the machine-readable JSON output.
 
 `assess`, `export-adoc`, `diff`, and `release-check` are reserved, parsed
 commands. Their functional implementations are tracked in the active OpenSpec
