@@ -48,7 +48,10 @@ public static class AasxInventoryReader
             if (document.RootElement.ValueKind != JsonValueKind.Object)
                 return Failure(input, "AASX-ENV-MALFORMED", "AAS environment JSON must be an object.", parts);
 
-            return new InventoryResult(input, BuildInventory(document.RootElement, parts), Array.Empty<Finding>());
+            var inventory = BuildInventory(document.RootElement, parts);
+            if (inventory.AssetAdministrationShells.Count == 0 && inventory.Submodels.Count == 0)
+                return Failure(input, "AASX-MODEL-UNSUPPORTED", "AAS environment contains no AssetAdministrationShell or Submodel.", parts);
+            return new InventoryResult(input, inventory, Array.Empty<Finding>());
         }
         catch (InvalidDataException)
         {
