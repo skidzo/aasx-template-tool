@@ -44,6 +44,7 @@ var report = ToolReport.Create(
     inventory: inventory.Inventory);
 
 var json = ReportJson.Serialize(report);
+if (invocation.Verbose) Console.Error.WriteLine(ReportSummaryText.Render(report));
 if (invocation.ReportPath is { } reportPath)
 {
     var fullReportPath = Path.GetFullPath(reportPath);

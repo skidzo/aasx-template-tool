@@ -31,6 +31,17 @@ public sealed class ReportContractTests
     }
 
     [Fact]
+    public void Terminal_summary_is_derived_from_report_counts()
+    {
+        var report = ToolReport.Create("validate", DateTimeOffset.UtcNow, new[]
+        {
+            new Finding("W", FindingSeverity.Warning, "warning", new CanonicalLocation("x")),
+            new Finding("E", FindingSeverity.Error, "error", new CanonicalLocation("x"))
+        });
+        Assert.Equal("validate: info=0, warning=1, error=1", ReportSummaryText.Render(report));
+    }
+
+    [Fact]
     public void Schema_declares_every_required_envelope_field()
     {
         var repositoryRoot = FindRepositoryRoot();
