@@ -73,6 +73,19 @@ public static class AasxInventoryReader
     {
         foreach (var property in new[] { "assetAdministrationShells", "submodels", "conceptDescriptions" })
             if (root.TryGetProperty(property, out var value) && value.ValueKind != JsonValueKind.Array) return false;
+        foreach (var submodel in ReadArray(root, "submodels"))
+            if (!HasValidElementShape(ReadArray(submodel, "submodelElements"))) return false;
+        return true;
+    }
+
+    private static bool HasValidElementShape(IEnumerable<JsonElement> elements)
+    {
+        foreach (var element in elements)
+        {
+            foreach (var property in new[] { "value", "submodelElements" })
+                if (element.TryGetProperty(property, out var value) && value.ValueKind != JsonValueKind.Array) return false;
+            if (!HasValidElementShape(ReadArray(element, "value").Concat(ReadArray(element, "submodelElements")))) return false;
+        }
         return true;
     }
 
