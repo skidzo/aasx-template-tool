@@ -19,8 +19,8 @@
 - [x] 3.1 Implement read-only package opening and SHA-256 input provenance capture.
 - [ ] 3.2 Implement canonical inventory for package parts, AAS, AssetInformation, Submodels, nested SubmodelElements, qualifiers, references, and ConceptDescriptions.
 - [ ] 3.3 Define stable canonical paths and identity fallback rules for elements without IDs; cover nested collections and duplicate short IDs with fixtures.
-- [ ] 3.4 Implement structural diagnostics for unreadable ZIP, missing AAS environment, malformed model, and unsupported packages.
-- [ ] 3.5 Add valid, corrupt, empty, and nested-element fixture tests that prove inventory never mutates inputs.
+- [x] 3.4 Implement structural diagnostics for unreadable ZIP, missing AAS environment, malformed model, and unsupported packages.
+- [x] 3.5 Add valid, corrupt, empty, and nested-element fixture tests that prove inventory never mutates inputs.
 
 ## 4. Profiles and template-policy validation
 
