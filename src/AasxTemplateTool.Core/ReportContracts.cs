@@ -64,7 +64,8 @@ public sealed record ToolReport(
     InputProvenance? Input,
     ProfileProvenance? Profile,
     CompatibilityProvenance? Compatibility,
-    IReadOnlyList<Finding> Findings)
+    IReadOnlyList<Finding> Findings,
+    PackageInventory? Inventory = null)
 {
     public ReportSummary Summary => ReportSummary.FromFindings(Findings);
 
@@ -74,7 +75,8 @@ public sealed record ToolReport(
         IEnumerable<Finding>? findings = null,
         InputProvenance? input = null,
         ProfileProvenance? profile = null,
-        CompatibilityProvenance? compatibility = null)
+        CompatibilityProvenance? compatibility = null,
+        PackageInventory? inventory = null)
     {
         return new ToolReport(
             "1.0",
@@ -84,6 +86,7 @@ public sealed record ToolReport(
             input,
             profile,
             compatibility,
-            (findings ?? Array.Empty<Finding>()).OrderBy(finding => finding.Code, StringComparer.Ordinal).ThenBy(finding => finding.Location.PackagePath, StringComparer.Ordinal).ToArray());
+            (findings ?? Array.Empty<Finding>()).OrderBy(finding => finding.Code, StringComparer.Ordinal).ThenBy(finding => finding.Location.PackagePath, StringComparer.Ordinal).ToArray(),
+            inventory);
     }
 }

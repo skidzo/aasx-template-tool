@@ -20,6 +20,7 @@
       "type": "object",
       "required": ["identifier", "version", "sha256"]
     },
+    "inventory": { "type": "object" },
     "compatibility": {
       "type": "object",
       "required": ["identifier", "upstreamUrl", "revision", "licence"]

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aasx-template-tool.dev/schemas/template-policy-1.0.json",
+  "type": "object",
+  "required": ["schemaVersion", "id", "version", "semanticIdPolicy"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "semanticIdPolicy": {
+      "type": "object",
+      "required": ["versionMode", "majorVersion"],
+      "properties": {
+        "versionMode": { "enum": ["major-only", "major-and-minor"] },
+        "majorVersion": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
