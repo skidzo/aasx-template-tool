@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "cases": {
+    "valid": null,
+    "missing-environment": "AASX-ENV-MISSING",
+    "malformed-json": "AASX-ENV-MALFORMED",
+    "malformed-model": "AASX-MODEL-MALFORMED",
+    "missing-id": "AASX-MODEL-ID-MISSING",
+    "duplicate-id": "AASX-MODEL-DUPLICATE-ID",
+    "duplicate-path": "AASX-MODEL-DUPLICATE-PATH",
+    "unsupported": "AASX-MODEL-UNSUPPORTED"
+  }
+}
