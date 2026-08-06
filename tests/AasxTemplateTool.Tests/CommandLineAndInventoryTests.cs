@@ -79,6 +79,21 @@ public sealed class CommandLineAndInventoryTests
     }
 
     [Fact]
+    public void Malformed_model_array_is_a_distinct_diagnostic()
+    {
+        var path = Path.GetTempFileName();
+        using (var archive = ZipFile.Open(path, ZipArchiveMode.Update))
+        {
+            var entry = archive.CreateEntry("aasx/data.json");
+            using var writer = new StreamWriter(entry.Open());
+            writer.Write("{\"submodels\":{}}");
+        }
+        var result = AasxInventoryReader.Read(path);
+        Assert.Contains(result.Findings, finding => finding.Code == "AASX-MODEL-MALFORMED");
+        File.Delete(path);
+    }
+
+    [Fact]
     public void Empty_environment_is_an_unsupported_model_diagnostic()
     {
         var path = Path.GetTempFileName();

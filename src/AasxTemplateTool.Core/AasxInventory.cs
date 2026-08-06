@@ -48,6 +48,8 @@ public static class AasxInventoryReader
             if (document.RootElement.ValueKind != JsonValueKind.Object)
                 return Failure(input, "AASX-ENV-MALFORMED", "AAS environment JSON must be an object.", parts);
 
+            if (!HasValidArrayShape(document.RootElement))
+                return Failure(input, "AASX-MODEL-MALFORMED", "AAS environment model arrays are malformed.", parts);
             var inventory = BuildInventory(document.RootElement, parts);
             if (inventory.AssetAdministrationShells.Count == 0 && inventory.Submodels.Count == 0)
                 return Failure(input, "AASX-MODEL-UNSUPPORTED", "AAS environment contains no AssetAdministrationShell or Submodel.", parts);
@@ -65,6 +67,13 @@ public static class AasxInventoryReader
         {
             return Failure(input, "AASX-INPUT-UNREADABLE", exception.Message);
         }
+    }
+
+    private static bool HasValidArrayShape(JsonElement root)
+    {
+        foreach (var property in new[] { "assetAdministrationShells", "submodels", "conceptDescriptions" })
+            if (root.TryGetProperty(property, out var value) && value.ValueKind != JsonValueKind.Array) return false;
+        return true;
     }
 
     private static PackageInventory BuildInventory(JsonElement root, IReadOnlyList<PackagePart> parts)
