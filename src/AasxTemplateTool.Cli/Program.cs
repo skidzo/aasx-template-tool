@@ -12,6 +12,17 @@ if (!CommandLine.TryParse(args, out var invocation, out var parseError))
     return (int)ExitCode.InvalidInvocation;
 }
 
+if (invocation!.Inputs.Any(input => !PathPolicy.IsLocalPath(input)) || (invocation.ProfilePath is { } profile && !PathPolicy.IsLocalPath(profile)) || (invocation.ReportPath is { } candidateReport && !PathPolicy.IsLocalPath(candidateReport)))
+{
+    Console.Error.WriteLine($"{ToolMetadata.Name}: only local file paths are allowed");
+    return (int)ExitCode.InvalidInvocation;
+}
+if (invocation.ReportPath is { } output && !PathPolicy.IsDistinctOutput(output, invocation.Inputs))
+{
+    Console.Error.WriteLine($"{ToolMetadata.Name}: report path must differ from input paths");
+    return (int)ExitCode.OutputCollision;
+}
+
 var inventory = AasxInventoryReader.Read(invocation!.Inputs[0]);
 var findings = inventory.Findings.ToList();
 ProfileProvenance? profileProvenance = null;

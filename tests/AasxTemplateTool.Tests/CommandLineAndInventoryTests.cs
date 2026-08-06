@@ -28,6 +28,19 @@ public sealed class CommandLineAndInventoryTests
         Assert.True(invocation.Verbose);
     }
 
+    [Theory]
+    [InlineData("https://example.org/input.aasx")]
+    [InlineData("//server/input.aasx")]
+    [InlineData(@"\\\\server\\input.aasx")]
+    public void Path_policy_rejects_non_local_inputs(string path) => Assert.False(PathPolicy.IsLocalPath(path));
+
+    [Fact]
+    public void Path_policy_rejects_report_over_input()
+    {
+        Assert.False(PathPolicy.IsDistinctOutput("/tmp/input.aasx", new[] { "/tmp/input.aasx" }));
+        Assert.True(PathPolicy.IsDistinctOutput("/tmp/report.json", new[] { "/tmp/input.aasx" }));
+    }
+
     [Fact]
     public void Inventory_is_read_only_and_captures_nested_elements_and_digest()
     {
