@@ -5,7 +5,7 @@
 
 ## 2. Python parity and optional Rust spike
 
-- [ ] 2.1 Implement deterministic report, path-policy and output-collision primitives with fixtures.
+- [x] 2.1 Implement deterministic report, path-policy and output-collision primitives with fixtures.
 - [ ] 2.2 Implement read-only AASX inventory and the current structural diagnostics.
 - [ ] 2.3 Implement profile-driven Semantic-ID validation.
 - [ ] 2.4 Add parity tests over valid, corrupt, malformed, unsupported and policy fixtures.
