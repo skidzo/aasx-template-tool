@@ -13,3 +13,7 @@ TestResults/
 artifacts/
 reports/
 *.sarif
+
+# Repository-local SDK/cache directories
+.dotnet/
+.local/
