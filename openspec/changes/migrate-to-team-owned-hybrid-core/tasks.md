@@ -15,4 +15,4 @@
 
 - [ ] 3.1 Document all intentional differences and obtain review of the parity evidence.
 - [ ] 3.2 Make Python the documented CLI and CI path; retain external BaSyx and Package Explorer evidence boundaries. Keep any Rust component behind a versioned local boundary.
-- [ ] 3.3 Remove C# sources and .NET CI only after the parity gate is accepted.
+- [ ] 3.3 Remove C# sources and .NET CI only after the fixture parity gate and one IDTA advisory run are accepted in a separate reviewed cutover change.
