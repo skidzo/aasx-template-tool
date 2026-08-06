@@ -53,6 +53,9 @@ public static class AasxInventoryReader
             var inventory = BuildInventory(document.RootElement, parts);
             if (inventory.AssetAdministrationShells.Any(item => item.Id == "<missing-id>") || inventory.Submodels.Any(item => item.Id == "<missing-id>") || inventory.ConceptDescriptionIds.Any(item => item == "<missing-id>"))
                 return Failure(input, "AASX-MODEL-ID-MISSING", "An identifiable AAS model object is missing its id.", parts);
+            var duplicateId = inventory.AssetAdministrationShells.Select(item => item.Id).Concat(inventory.Submodels.Select(item => item.Id)).Concat(inventory.ConceptDescriptionIds).GroupBy(id => id, StringComparer.Ordinal).FirstOrDefault(group => group.Count() > 1);
+            if (duplicateId is not null)
+                return Failure(input, "AASX-MODEL-DUPLICATE-ID", $"Duplicate identifiable id: {duplicateId.Key}.", parts);
             var duplicatePath = inventory.Elements.GroupBy(element => element.CanonicalPath, StringComparer.Ordinal).FirstOrDefault(group => group.Count() > 1);
             if (duplicatePath is not null)
                 return Failure(input, "AASX-MODEL-DUPLICATE-PATH", $"Duplicate canonical element path: {duplicatePath.Key}.", parts);
