@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aasx-template-tool.dev/schemas/report-envelope-1.0.json",
+  "title": "AASX Template Tool report envelope",
+  "type": "object",
+  "required": ["schemaVersion", "command", "generatedAtUtc", "tool", "findings", "summary"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "command": { "type": "string", "minLength": 1 },
+    "generatedAtUtc": { "type": "string", "format": "date-time" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "runtime", "operatingSystem"]
+    },
+    "input": {
+      "type": "object",
+      "required": ["path", "sha256"]
+    },
+    "profile": {
+      "type": "object",
+      "required": ["identifier", "version", "sha256"]
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["identifier", "upstreamUrl", "revision", "licence"]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "message", "location"]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["infoCount", "warningCount", "errorCount"]
+    }
+  }
+}

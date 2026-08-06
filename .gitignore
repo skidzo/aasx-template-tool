@@ -1,0 +1,15 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+TestResults/
+
+# Local tools and IDE state
+.vs/
+.idea/
+*.user
+*.suo
+
+# Generated evidence and documentation output
+artifacts/
+reports/
+*.sarif
