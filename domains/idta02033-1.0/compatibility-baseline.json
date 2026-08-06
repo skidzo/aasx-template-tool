@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "domainPack": "idta02033-1.0",
+  "packageExplorer": {
+    "repository": "https://github.com/eclipse-aaspe/package-explorer",
+    "requiredEvidence": ["revision", "checkedFiles", "warnings", "errors", "manualObservation"],
+    "acceptanceGate": true
+  },
+  "basyx": {
+    "reader": "AASXReader.read_into",
+    "stateValues": ["passed", "failed", "skipped"]
+  },
+  "faaast": {
+    "method": "GET",
+    "stateValues": ["passed", "failed", "skipped"]
+  }
+}

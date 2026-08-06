@@ -46,6 +46,14 @@ The tool complements, rather than replaces:
 It does not provide an AAS editor, generic AAS runtime, network integration,
 or automatic repair of definitions or packages.
 
+## IDTA 02033 advisory evidence
+
+The first reference domain pack is in `domains/idta02033-1.0/`. Its runner
+checks the six explicitly named IDTA review packages without modifying them,
+writes reports only to an explicit external evidence directory, and keeps
+native, BaSyx, Package Explorer, and FA³ST states separate. See
+[`scripts/idta02033/README.md`](scripts/idta02033/README.md).
+
 ## Planning and contribution
 
 OpenSpec changes describe the planned implementation and acceptance criteria:

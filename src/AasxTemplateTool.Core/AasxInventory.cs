@@ -36,8 +36,12 @@ public static class AasxInventoryReader
                 .Select(entry => new PackagePart(entry.FullName, entry.Length)).ToArray();
             var environmentEntry = archive.Entries
                 .Where(entry => entry.FullName.EndsWith("aasenv.json", StringComparison.OrdinalIgnoreCase))
-                .OrderBy(entry => entry.FullName, StringComparer.Ordinal).FirstOrDefault();
-            if (environmentEntry is null) return Failure(input, "AASX-ENV-MISSING", "Package contains no aasenv.json environment.", parts);
+                .OrderBy(entry => entry.FullName, StringComparer.Ordinal).FirstOrDefault()
+                ?? archive.Entries
+                    .Where(entry => string.Equals(entry.FullName, "aasx/data.json", StringComparison.OrdinalIgnoreCase))
+                    .OrderBy(entry => entry.FullName, StringComparer.Ordinal).FirstOrDefault();
+            if (environmentEntry is null)
+                return Failure(input, "AASX-ENV-MISSING", "Package contains neither aasenv.json nor aasx/data.json environment data.", parts);
 
             using var environmentStream = environmentEntry.Open();
             using var document = JsonDocument.Parse(environmentStream);

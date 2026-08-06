@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "domainPack": "idta02033-1.0",
+  "status": "pending-composed-renderer",
+  "authoritativeRoute": [
+    "clean AASX",
+    "Eclipse AASX Package Explorer AsciiDoc export",
+    "traceable Markdown additions"
+  ],
+  "sources": [
+    {
+      "kind": "definition",
+      "location": "definitions/idta02033/*.json",
+      "owner": "IDTA_submodel_metal_additive_manufacturing"
+    },
+    {
+      "kind": "approved-documentation",
+      "location": "docs/package-explorer/",
+      "owner": "IDTA_submodel_metal_additive_manufacturing"
+    }
+  ]
+}

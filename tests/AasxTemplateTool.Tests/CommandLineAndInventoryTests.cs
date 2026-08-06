@@ -50,6 +50,22 @@ public sealed class CommandLineAndInventoryTests
     }
 
     [Fact]
+    public void Inventory_reads_standard_aasx_data_json_environment()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), $"aasx-template-tool-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(directory);
+        var packagePath = Path.Combine(directory, "fixture.aasx");
+        CreateFixture(packagePath, "aasx/data.json");
+
+        var result = AasxInventoryReader.Read(packagePath);
+
+        Assert.True(result.IsReadable);
+        Assert.Single(result.Inventory!.AssetAdministrationShells);
+        Assert.Single(result.Inventory.Submodels);
+        Directory.Delete(directory, recursive: true);
+    }
+
+    [Fact]
     public void Corrupt_input_is_an_input_diagnostic()
     {
         var path = Path.GetTempFileName();
@@ -62,7 +78,7 @@ public sealed class CommandLineAndInventoryTests
         File.Delete(path);
     }
 
-    private static void CreateFixture(string path)
+    private static void CreateFixture(string path, string environmentPath = "aasx/aasenv.json")
     {
         const string environment = """
 {
@@ -72,7 +88,7 @@ public sealed class CommandLineAndInventoryTests
 }
 """;
         using var archive = ZipFile.Open(path, ZipArchiveMode.Create);
-        var entry = archive.CreateEntry("aasx/aasenv.json");
+        var entry = archive.CreateEntry(environmentPath);
         using var writer = new StreamWriter(entry.Open(), Encoding.UTF8);
         writer.Write(environment);
     }

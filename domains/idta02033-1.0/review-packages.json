@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "domainPack": "idta02033-1.0",
+  "packages": [
+    "IDTA 02033-1-0_Template_Machine.aasx",
+    "IDTA 02033-1-0_Template_BuildCycleSetUp.aasx",
+    "IDTA 02033-1-0_Template_BuildCycleFabrication.aasx",
+    "IDTA 02033-1-0_Template_MachineSensor.aasx",
+    "IDTA 02033-1-0_Template_LayerInformation.aasx",
+    "IDTA 02033-1-0_Template_ProcessState.aasx"
+  ]
+}
