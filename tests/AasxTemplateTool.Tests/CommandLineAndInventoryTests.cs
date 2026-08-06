@@ -41,6 +41,15 @@ public sealed class CommandLineAndInventoryTests
         Assert.True(PathPolicy.IsDistinctOutput("/tmp/report.json", new[] { "/tmp/input.aasx" }));
     }
 
+    [Theory]
+    [InlineData(ToolCommand.Validate, true)]
+    [InlineData(ToolCommand.Assess, false)]
+    [InlineData(ToolCommand.ExportAdoc, false)]
+    [InlineData(ToolCommand.Diff, false)]
+    [InlineData(ToolCommand.ReleaseCheck, false)]
+    public void Command_support_is_explicit(ToolCommand command, bool expected)
+        => Assert.Equal(expected, ToolCommandSupport.IsImplemented(command));
+
     [Fact]
     public void Inventory_is_read_only_and_captures_nested_elements_and_digest()
     {

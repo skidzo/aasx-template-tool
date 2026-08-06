@@ -12,7 +12,7 @@ if (!CommandLine.TryParse(args, out var invocation, out var parseError))
     return (int)ExitCode.InvalidInvocation;
 }
 
-        if (invocation!.Command != ToolCommand.Validate)
+        if (!ToolCommandSupport.IsImplemented(invocation!.Command))
         {
             Console.Error.WriteLine($"{ToolMetadata.Name}: {invocation.Command.ToString().ToLowerInvariant()} is not implemented yet");
             return (int)ExitCode.InvalidInvocation;
