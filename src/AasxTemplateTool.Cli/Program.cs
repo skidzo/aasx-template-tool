@@ -12,6 +12,12 @@ if (!CommandLine.TryParse(args, out var invocation, out var parseError))
     return (int)ExitCode.InvalidInvocation;
 }
 
+        if (invocation!.Command != ToolCommand.Validate)
+        {
+            Console.Error.WriteLine($"{ToolMetadata.Name}: {invocation.Command.ToString().ToLowerInvariant()} is not implemented yet");
+            return (int)ExitCode.InvalidInvocation;
+        }
+
 if (invocation!.Inputs.Any(input => !PathPolicy.IsLocalPath(input)) || (invocation.ProfilePath is { } profile && !PathPolicy.IsLocalPath(profile)) || (invocation.ReportPath is { } candidateReport && !PathPolicy.IsLocalPath(candidateReport)))
 {
     Console.Error.WriteLine($"{ToolMetadata.Name}: only local file paths are allowed");
