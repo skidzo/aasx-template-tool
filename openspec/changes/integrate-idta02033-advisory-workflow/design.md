@@ -2,6 +2,10 @@
 
 The IDTA repository at `/home/johannes/Dokumente/hub/IDTA_submodel_metal_additive_manufacturing` currently has major-only Semantic IDs at commit `c9457bc`. Its review packages remain subject to BaSyx and Package Explorer gates. aasx-template-tool is an independent public .NET tool and currently implements inventory and profile-driven Semantic-ID checks only.
 
+## Generic product boundary
+
+aasx-template-tool is a reusable template-engineering core. A domain integration is a versioned pack of profile, definition adapter, content manifest, fixture corpus and compatibility evidence. IDTA 02033 supplies the first pack; no generic Core, CLI or Renderer behavior may assume its identifiers, Semantic IDs, file names or six-package set.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -11,6 +15,7 @@ The IDTA repository at `/home/johannes/Dokumente/hub/IDTA_submodel_metal_additiv
 
 **Non-Goals:**
 - duplicate the IDTA generator or move Package Explorer into the IDTA repository;
+- make future Submodel Template work depend on IDTA 02033 assets or code;
 - declare automatic Package Explorer or FA³ST compatibility from native inventory alone.
 
 ## Decisions
