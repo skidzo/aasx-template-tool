@@ -79,6 +79,21 @@ public sealed class CommandLineAndInventoryTests
     }
 
     [Fact]
+    public void Missing_identifiable_id_is_a_distinct_diagnostic()
+    {
+        var path = Path.GetTempFileName();
+        using (var archive = ZipFile.Open(path, ZipArchiveMode.Update))
+        {
+            var entry = archive.CreateEntry("aasx/data.json");
+            using var writer = new StreamWriter(entry.Open());
+            writer.Write("{\"submodels\":[{\"idShort\":\"missing-id\"}]}");
+        }
+        var result = AasxInventoryReader.Read(path);
+        Assert.Contains(result.Findings, finding => finding.Code == "AASX-MODEL-ID-MISSING");
+        File.Delete(path);
+    }
+
+    [Fact]
     public void Duplicate_element_paths_are_a_distinct_diagnostic()
     {
         var path = Path.GetTempFileName();
