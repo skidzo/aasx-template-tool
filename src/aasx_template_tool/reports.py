@@ -19,6 +19,10 @@ def create_report(
     generated_at: datetime,
     tool: Mapping[str, str],
     findings: Iterable[Mapping[str, object]] = (),
+    *,
+    input: Mapping[str, object] | None = None,
+    profile: Mapping[str, object] | None = None,
+    inventory: Mapping[str, object] | None = None,
 ) -> dict[str, object]:
     """Create a schema-1.0 report with deterministic finding order."""
     ordered_findings = sorted(
@@ -33,7 +37,7 @@ def create_report(
         "warningCount": sum(finding["severity"] == FindingSeverity.WARNING for finding in ordered_findings),
         "errorCount": sum(finding["severity"] == FindingSeverity.ERROR for finding in ordered_findings),
     }
-    return {
+    report: dict[str, object] = {
         "schemaVersion": "1.0",
         "command": command,
         "generatedAtUtc": generated_at.astimezone(timezone.utc).isoformat(),
@@ -41,6 +45,13 @@ def create_report(
         "findings": ordered_findings,
         "summary": summary,
     }
+    if input is not None:
+        report["input"] = dict(input)
+    if profile is not None:
+        report["profile"] = dict(profile)
+    if inventory is not None:
+        report["inventory"] = dict(inventory)
+    return report
 
 
 def serialize_report(report: Mapping[str, object]) -> str:

@@ -8,9 +8,9 @@ Linux-native, reproducible engineering toolchain for Asset Administration Shell
 ## Current migration status
 
 The C# CLI is a temporary behavioural reference while the approved Python 3.11+
-core reaches fixture parity. It is not the future production runtime. The
-feature statements below describe that retained reference; Python has no
-production CLI yet.
+core reaches fixture parity. The Python parity CLI now provides only
+python -m aasx_template_tool validate; it is verified against the owned fixture
+corpus but is not yet the documented default or cutover runtime.
 
 
 The first public implementation slice is intentionally small and useful for

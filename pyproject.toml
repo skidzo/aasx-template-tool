@@ -9,6 +9,9 @@ description = "Headless AASX template evidence tooling"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.scripts]
+aasx-template-tool = "aasx_template_tool.cli:main"
+
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]
 
