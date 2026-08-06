@@ -8,7 +8,7 @@ language or code base.
 
 ## What Changes
 
-- Replace the production C#/.NET validator core and CLI with a Python 3.12+ implementation, with optional Rust components only for measured parsing or safety-critical hot paths.
+- Replace the production C#/.NET validator core and CLI with a Python 3.11+ implementation, with optional Rust components only for measured parsing or safety-critical hot paths.
 - Preserve the public local CLI contract: read-only inputs, JSON reports,
   stable findings, explicit overwrite protection and evidence separation.
 - Retain the existing C# implementation only as a temporary behavioural reference until the Python parity corpus passes; do not extend it further.

@@ -19,5 +19,7 @@ reports/
 .local/
 
 # Python interoperability harness cache
+.hypothesis/
+.lean-ctx/
 __pycache__/
 *.py[cod]

@@ -1,7 +1,7 @@
 ## 1. Contract freeze
 
 - [ ] 1.1 Capture the current C# validation fixture corpus, JSON reports and exit-code cases as language-neutral expected evidence.
-- [ ] 1.2 Add the Python package, Python version policy and offline test tooling without changing the published CLI default.
+- [x] 1.2 Add the Python package, Python version policy and offline test tooling without changing the published CLI default.
 
 ## 2. Python parity and optional Rust spike
 
