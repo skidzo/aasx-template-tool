@@ -17,3 +17,7 @@ reports/
 # Repository-local SDK/cache directories
 .dotnet/
 .local/
+
+# Python interoperability harness cache
+__pycache__/
+*.py[cod]
