@@ -14,6 +14,20 @@ The local Linux Blazor-port branch is separate port evidence, not an oracle or
 baseline. It cannot replace the upstream main revision above before a deliberate
 rebaseline.
 
+## Operational Linux fork
+
+| Field | Value |
+| --- | --- |
+| Public fork | `https://github.com/skidzo/package-explorer` |
+| Observed branch | `agent/linux-blazor-port` |
+| Observed revision | `839507a6549707b5293db9e6ad2b5c67987bb408` |
+| Observed | 2026-08-08 |
+| Role | local Linux runtime and export-port evidence only |
+
+The Skidzo fork provides the user-local Linux .NET runtime used to execute the
+retained C# reference suite. It is not a source dependency, an export oracle,
+or a replacement for the pinned upstream baseline.
+
 ## Extraction and adaptation inventory
 
 This repository contains no copied or linked Package Explorer source, binary,

@@ -101,6 +101,9 @@ The tool keeps evidence sources separate.
 
 A native pass does not claim BaSyx, FA³ST, or Package Explorer compatibility.
 Package Explorer source, binaries, and runtime dependencies are not included.
+The public [Skidzo Package Explorer fork](https://github.com/skidzo/package-explorer)
+is recorded as Linux-port evidence only; the pinned Eclipse upstream revision
+remains the separate compatibility oracle.
 
 ## IDTA 02033 advisory evidence
 
