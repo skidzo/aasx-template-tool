@@ -36,7 +36,7 @@ def main() -> int:
         for case in manifest["cases"]:
             package = PARITY_ROOT / case["package"]
             report_path = output_root / (case["name"] + ".json")
-            command = [args.dotnet, "run", "--no-build", "--project", str(ROOT / "src" / "AasxTemplateTool.Cli"), "--", "validate", str(package), "--report", str(report_path)]
+            command = [args.dotnet, "run", "--no-build", "--configuration", "Release", "--project", str(ROOT / "src" / "AasxTemplateTool.Cli"), "--", "validate", str(package), "--report", str(report_path)]
             if "profile" in case:
                 command.extend(["--profile", str(ROOT / "profiles" / case["profile"])])
             result = subprocess.run(command, text=True, capture_output=True, check=False)
