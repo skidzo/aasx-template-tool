@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "id": "generic-smt-major-and-minor",
+  "version": "1.0",
+  "semanticIdPolicy": {
+    "versionMode": "major-and-minor",
+    "majorVersion": 1
+  }
+}

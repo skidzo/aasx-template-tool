@@ -69,6 +69,8 @@ writes only a deterministic summary to standard error.
 The bundled generic profile accepts Semantic IDs ending in a major version such
 as `…/1` and reports `SEMANTIC-ID-MINOR-VERSION` for `…/1/0`.
 
+Use `profiles/generic-smt-major-and-minor-1.0.json` only for a published template convention that explicitly requires Semantic IDs such as `…/1/0`.
+
 ## Exit codes
 
 | Code | Meaning |

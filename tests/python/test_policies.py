@@ -43,3 +43,13 @@ def test_checked_in_policy_fixture_matches_reference_diagnostic() -> None:
     inventory = read_inventory(root / "tests/fixtures/parity/packages/policy-minor.aasx").inventory
     assert inventory is not None
     assert [finding["code"] for finding in validate_semantic_ids(profile, inventory, "fixture.aasx")] == ["SEMANTIC-ID-MINOR-VERSION"]
+
+
+def test_repository_major_and_minor_profile_accepts_minor_fixture() -> None:
+    root = Path(__file__).resolve().parents[2]
+    profile = read_profile(root / "profiles/generic-smt-major-and-minor-1.0.json").profile
+    inventory = read_inventory(root / "tests/fixtures/parity/packages/policy-minor.aasx").inventory
+
+    findings = validate_semantic_ids(profile, inventory, "fixture.aasx")
+
+    assert findings == ()
