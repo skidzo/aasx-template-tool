@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/aasx-template-tool/basyx-migration-report-1.0.schema.json",
+  "title": "BaSyx migration evidence report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "operation", "domainPack", "input", "output", "normalizations", "comparison", "basyx", "packageExplorer", "publication"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "operation": {"const": "migrate-basyx"},
+    "domainPack": {"type": "object"},
+    "input": {"type": "object"},
+    "output": {"type": "object"},
+    "normalizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule", "path", "before", "after"],
+        "properties": {
+          "rule": {"type": "string"},
+          "path": {"type": "string"},
+          "before": {"type": ["string", "null"]},
+          "after": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "comparison": {"type": "object"},
+    "basyx": {"type": "object"},
+    "packageExplorer": {"type": "object"},
+    "publication": {"type": "object"}
+  }
+}

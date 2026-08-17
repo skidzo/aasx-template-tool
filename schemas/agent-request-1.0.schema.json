@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aasx-template-tool.dev/schemas/agent-request-1.0.json",
+  "title": "Read-only AASX agent request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "operation", "input"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "operation": { "const": "review-template" },
+    "input": { "type": "string", "minLength": 1 },
+    "profile": { "type": "string", "minLength": 1 },
+    "typedValidation": { "type": "boolean", "default": true },
+    "requiredExternalGates": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "default": ["package-explorer", "pdf"]
+    },
+    "classification": { "type": "string", "minLength": 1 }
+  }
+}

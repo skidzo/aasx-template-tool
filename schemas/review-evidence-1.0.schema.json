@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aasx-template-tool.dev/schemas/review-evidence-1.0.json",
+  "title": "Decision-oriented AASX template review evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "kind", "generatedAtUtc", "tool", "subject",
+    "checks", "findings", "decision", "remainingGates", "artifacts"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "aasx-template-review-evidence" },
+    "generatedAtUtc": { "type": "string", "format": "date-time" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "runtime", "operatingSystem"]
+    },
+    "subject": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": ["identifier", "version", "sha256"]
+    },
+    "classification": { "type": "string", "minLength": 1 },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "state"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "state": { "enum": ["passed", "failed", "not-run"] },
+          "reason": { "type": "string" },
+          "evidence": { "type": "object" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "message", "location"]
+      }
+    },
+    "decision": { "enum": ["accept", "reject", "review-required"] },
+    "remainingGates": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  }
+}

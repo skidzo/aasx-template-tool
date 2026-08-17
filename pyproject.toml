@@ -4,10 +4,31 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aasx-template-tool"
-version = "0.1.0"
-description = "Headless AASX template evidence tooling"
+version = "0.1.0.dev0"
+description = "Local validation and AsciiDoc publishing for AASX Submodel Templates"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = []
+keywords = ["aas", "aasx", "submodel-template", "asciidoc", "plantuml", "idta"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Documentation",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/skidzo/aasx-template-tool"
+Repository = "https://github.com/skidzo/aasx-template-tool"
+
+[project.optional-dependencies]
+aasx = ["basyx-python-sdk[aasx]==1.2.1"]
+dev = ["pytest>=8", "basyx-python-sdk[aasx]==1.2.1"]
 
 [project.scripts]
 aasx-template-tool = "aasx_template_tool.cli:main"

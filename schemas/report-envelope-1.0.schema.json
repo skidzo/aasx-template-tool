@@ -21,6 +21,15 @@
       "required": ["identifier", "version", "sha256"]
     },
     "inventory": { "type": "object" },
+    "typedValidation": {
+      "type": "object",
+      "required": ["state", "reader", "findings"],
+      "properties": {
+        "state": { "enum": ["passed", "failed", "not-run"] },
+        "reader": { "type": "object" },
+        "findings": { "type": "array" }
+      }
+    },
     "compatibility": {
       "type": "object",
       "required": ["identifier", "upstreamUrl", "revision", "licence"]
